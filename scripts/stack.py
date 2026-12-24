@@ -74,12 +74,12 @@ def jev_mark(color):
 missing = [label for _, icons in ROWS for name, label in icons if name != "jev" and not paths(name)]
 if missing:
     sys.exit(f"no icon for: {', '.join(missing)}")
-width = PAD + LABEL + max(len(icons) for _, icons in ROWS) * (ICON + GAP) - GAP + PAD
+width = LABEL + max(len(icons) for _, icons in ROWS) * (ICON + GAP) - GAP
 height = 2 * PAD + len(ROWS) * ROW - (ROW - ICON)
 summary = " ".join(f"{category}: {', '.join(label for _, label in icons)}." for category, icons in ROWS)
 font = base64.b64encode(FONT.read_bytes()).decode()
 for theme, c in THEMES.items():
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="{PAD} 0 {width} {height}" role="img">',
              f"<title>My stack. {summary}</title>",
              f'<style>@font-face {{ font-family: "Barlow"; font-weight: 400; src: url(data:font/woff2;base64,{font}) format("woff2"); }}'
              f'.label {{ font: 400 15px "Barlow", Arial, sans-serif; fill: {c["label"]}; }}</style>',
