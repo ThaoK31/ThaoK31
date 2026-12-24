@@ -5,7 +5,9 @@ Usage: python phones.py <screens dir: overview.png, live.png, workout-end.png an
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
+
+from frame import place
 
 SCREENS, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 VIEW, DENSITY, GESTURE_TOP = (384, 832), 3, 436  # the screenshots: size in CSS px, density, top of the part under the finger
@@ -17,39 +19,15 @@ LAYOUTS = {
 }
 
 
-def rounded(size, radius):
-    """A mask with round corners, drawn four times larger, then reduced, for a clean edge."""
-    mask = Image.new("L", (size[0] * 4, size[1] * 4), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] * 4 - 1, size[1] * 4 - 1), radius * 4, fill=255)
-    return mask.resize(size, Image.LANCZOS)
-
-
 def screen(name, width):
     return Image.open(SCREENS / f"{name}.png").convert("RGB").resize((width, round(width * VIEW[1] / VIEW[0])), Image.LANCZOS)
-
-
-def place(canvas, picture, x, y, width, bezel):
-    """A phone: its shadow, a thin gray edge that reads on white and on black, the bezel, the screen."""
-    inner = width * 34 // 278
-    size = (width + 2 * bezel, picture.height + 2 * bezel)
-    shadow = Image.new("L", canvas.size, 0)
-    shadow.paste(rounded(size, inner + bezel).point(lambda value: value * 62 // 255), (x, y + 18))
-    canvas.alpha_composite(Image.merge("RGBA", (*[Image.new("L", canvas.size, 0)] * 3, shadow.filter(ImageFilter.GaussianBlur(20)))))
-    for color, inset in (((126, 132, 142), 0), ((8, 9, 11), 3)):
-        part = (size[0] - 2 * inset, size[1] - 2 * inset)
-        body = Image.new("RGBA", part, (*color, 0))
-        body.putalpha(rounded(part, inner + bezel - inset))
-        canvas.alpha_composite(body, (x + inset, y + inset))
-    face = picture.convert("RGBA")
-    face.putalpha(rounded(picture.size, inner))
-    canvas.alpha_composite(face, (x + bezel, y + bezel))
 
 
 gesture = sorted((SCREENS / "gesture").glob("*.png"))
 for name, (size, phones) in LAYOUTS.items():
     still = Image.new("RGBA", size, (0, 0, 0, 0))
     for source, x, y, width, bezel in phones:
-        place(still, screen("workout-end" if source == "workout" else source, width), x, y, width, bezel)
+        place(still, screen("workout-end" if source == "workout" else source, width), x, y, bezel, width * 34 // 278)
     # The whole screen is reduced each time, so that what the finger does not change stays the same to the pixel.
     _, x, y, width, bezel = phones[-1]
     whole = Image.open(SCREENS / "workout-end.png").convert("RGB")

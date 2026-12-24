@@ -21,9 +21,8 @@ Built solo with React, TypeScript, FastAPI and Docker. In production, 12,000+ au
 A co-op roguelite in the browser, built with [@theo-stoffelbach](https://github.com/theo-stoffelbach) and [@wolfshader](https://github.com/wolfshader): 1 to 4 players, up to 8 in raids.
 
 <p><picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: no-preference)" srcset="assets/moss-and-mayhem-mobile.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/moss-and-mayhem-still.webp">
-  <img src="assets/moss-and-mayhem.webp" alt="Moss &amp; Mayhem in motion: four players fight in The Grove, a team gathers in the Tunnels, then a slime boss throws a spiral of blobs." width="100%">
+  <source media="(max-width: 600px)" srcset="assets/moss-and-mayhem-mobile.webp">
+  <img src="assets/moss-and-mayhem.webp" alt="Screens of Moss &amp; Mayhem: four players face the Deep Worm, a giant boss, in a cave lit by red and green crystals; then the Garden, around its glowing core, and the Mother Tree." width="100%">
 </picture></p>
 
 No game engine: TypeScript on Canvas 2D, synthesized sound and music, online co-op over WebSockets.<br>
